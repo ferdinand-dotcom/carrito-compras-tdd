@@ -97,3 +97,20 @@ El 100% de cobertura no garantiza la ausencia de defectos.
 Las operaciones monetarias utilizan punto flotante.
 Se propone mejorar la precision monetaria, el encapsulamiento
 y la validacion de objetos de entrada.
+
+## Demostracion web
+
+Para ejecutar la interfaz grafica:
+
+    npm ci
+    npm run dev
+
+Para compilar la aplicacion:
+
+    npm run build
+
+La interfaz utiliza directamente la clase Carrito.
+
+El 100% de cobertura corresponde exclusivamente al modulo
+de logica de negocio src/carrito.js. La interfaz grafica
+es una demostracion adicional sin pruebas automatizadas propias.
