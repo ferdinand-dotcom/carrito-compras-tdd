@@ -26,6 +26,18 @@ export class Carrito {
   }
 
   agregarProducto(producto) {
+    if (typeof producto.id !== 'string' || producto.id.trim() === '') {
+      throw new Error('ID invalido');
+    }
+
+    if (typeof producto.nombre !== 'string' || producto.nombre.trim() === '') {
+      throw new Error('Nombre invalido');
+    }
+
+    if (this.productos.some(p => p.id === producto.id)) {
+      throw new Error('ID duplicado');
+    }
+
     validarPrecio(producto.precio);
     validarCantidad(producto.cantidad);
     this.productos.push({ ...producto });
