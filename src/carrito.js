@@ -46,25 +46,24 @@ export class Carrito {
     return redondearMoneda(total);
   }
 
-  actualizarCantidad(id, cantidad) {
-    validarCantidad(cantidad);
-
+  #buscarIndice(id) {
     const indice = this.productos.findIndex(p => p.id === id);
 
     if (indice === -1) {
       throw new Error('Producto no encontrado');
     }
 
+    return indice;
+  }
+
+  actualizarCantidad(id, cantidad) {
+    validarCantidad(cantidad);
+    const indice = this.#buscarIndice(id);
     this.productos[indice].cantidad = cantidad;
   }
 
   eliminarProducto(id) {
-    const indice = this.productos.findIndex(p => p.id === id);
-
-    if (indice === -1) {
-      throw new Error('Producto no encontrado');
-    }
-
+    const indice = this.#buscarIndice(id);
     this.productos.splice(indice, 1);
   }
 }
