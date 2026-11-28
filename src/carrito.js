@@ -45,4 +45,26 @@ export class Carrito {
     const total = this.calcularSubtotal() * (1 - descuento / 100);
     return redondearMoneda(total);
   }
+
+  actualizarCantidad(id, cantidad) {
+    validarCantidad(cantidad);
+
+    const indice = this.productos.findIndex(p => p.id === id);
+
+    if (indice === -1) {
+      throw new Error('Producto no encontrado');
+    }
+
+    this.productos[indice].cantidad = cantidad;
+  }
+
+  eliminarProducto(id) {
+    const indice = this.productos.findIndex(p => p.id === id);
+
+    if (indice === -1) {
+      throw new Error('Producto no encontrado');
+    }
+
+    this.productos.splice(indice, 1);
+  }
 }
