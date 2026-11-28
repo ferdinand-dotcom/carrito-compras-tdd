@@ -217,3 +217,42 @@ describe('Fase C: pruebas negativas adicionales', () => {
     expect(carrito.productos[0].cantidad).toBe(2);
   });
 });
+
+describe('RF-01: integridad de identificacion', () => {
+  let carrito;
+
+  beforeEach(() => {
+    carrito = new Carrito();
+  });
+
+  it.each(['', '   ', null, undefined])(
+    'CP-25: rechaza identificador invalido %s',
+    (id) => {
+      expect(() => carrito.agregarProducto({
+        id, nombre: 'Teclado', precio: 25, cantidad: 1
+      })).toThrow('ID invalido');
+    }
+  );
+
+  it.each(['', '   ', null, undefined])(
+    'CP-26: rechaza nombre invalido %s',
+    (nombre) => {
+      expect(() => carrito.agregarProducto({
+        id: 'P01', nombre, precio: 25, cantidad: 1
+      })).toThrow('Nombre invalido');
+    }
+  );
+
+  it('CP-27: rechaza identificadores duplicados', () => {
+    const producto = {
+      id: 'P01', nombre: 'Teclado', precio: 25, cantidad: 1
+    };
+
+    carrito.agregarProducto(producto);
+
+    expect(() => carrito.agregarProducto(producto))
+      .toThrow('ID duplicado');
+
+    expect(carrito.productos).toHaveLength(1);
+  });
+});
