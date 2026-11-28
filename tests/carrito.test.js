@@ -103,3 +103,64 @@ describe('RF-02, RF-03 y RF-05: calculos y descuentos', () => {
     expect(nuevo.calcularSubtotal()).toBe(0.3);
   });
 });
+
+describe('RF-04 y RF-05: actualizar y eliminar productos', () => {
+  let carrito;
+
+  beforeEach(() => {
+    carrito = new Carrito();
+    carrito.agregarProducto({
+      id: 'P01', nombre: 'Teclado',
+      precio: 25, cantidad: 2
+    });
+    carrito.agregarProducto({
+      id: 'P02', nombre: 'Mouse',
+      precio: 10, cantidad: 3
+    });
+  });
+
+  it('CP-13: actualiza la cantidad de un producto', () => {
+    carrito.actualizarCantidad('P01', 4);
+    expect(carrito.productos[0].cantidad).toBe(4);
+    expect(carrito.calcularSubtotal()).toBe(130);
+  });
+
+  it('CP-14: acepta la cantidad minima de una unidad', () => {
+    carrito.actualizarCantidad('P01', 1);
+    expect(carrito.productos[0].cantidad).toBe(1);
+  });
+
+  it.each([0, -2, 1.5])(
+    'CP-15: rechaza actualizacion con cantidad invalida %s',
+    (cantidad) => {
+      expect(() => carrito.actualizarCantidad('P01', cantidad))
+        .toThrow('Cantidad invalida');
+      expect(carrito.productos[0].cantidad).toBe(2);
+    }
+  );
+
+  it('CP-16: rechaza actualizar un producto inexistente', () => {
+    expect(() => carrito.actualizarCantidad('P99', 2))
+      .toThrow('Producto no encontrado');
+  });
+
+  it('CP-17: elimina un producto existente', () => {
+    carrito.eliminarProducto('P01');
+    expect(carrito.productos).toHaveLength(1);
+    expect(carrito.productos[0].id).toBe('P02');
+    expect(carrito.calcularSubtotal()).toBe(30);
+  });
+
+  it('CP-18: elimina todos los productos', () => {
+    carrito.eliminarProducto('P01');
+    carrito.eliminarProducto('P02');
+    expect(carrito.productos).toHaveLength(0);
+    expect(carrito.calcularTotal()).toBe(0);
+  });
+
+  it('CP-19: rechaza eliminar un producto inexistente', () => {
+    expect(() => carrito.eliminarProducto('P99'))
+      .toThrow('Producto no encontrado');
+    expect(carrito.productos).toHaveLength(2);
+  });
+});
