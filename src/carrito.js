@@ -1,4 +1,10 @@
-﻿function validarPrecio(precio) {
+﻿function validarTexto(valor, mensaje) {
+  if (typeof valor !== 'string' || valor.trim() === '') {
+    throw new Error(mensaje);
+  }
+}
+
+function validarPrecio(precio) {
   if (!Number.isFinite(precio) || precio < 0) {
     throw new Error('Precio invalido');
   }
@@ -26,13 +32,9 @@ export class Carrito {
   }
 
   agregarProducto(producto) {
-    if (typeof producto.id !== 'string' || producto.id.trim() === '') {
-      throw new Error('ID invalido');
-    }
+    validarTexto(producto.id, 'ID invalido');
 
-    if (typeof producto.nombre !== 'string' || producto.nombre.trim() === '') {
-      throw new Error('Nombre invalido');
-    }
+    validarTexto(producto.nombre, 'Nombre invalido');
 
     if (this.productos.some(p => p.id === producto.id)) {
       throw new Error('ID duplicado');
@@ -79,3 +81,4 @@ export class Carrito {
     this.productos.splice(indice, 1);
   }
 }
+
