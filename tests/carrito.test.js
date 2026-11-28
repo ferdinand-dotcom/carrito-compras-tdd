@@ -164,3 +164,56 @@ describe('RF-04 y RF-05: actualizar y eliminar productos', () => {
     expect(carrito.productos).toHaveLength(2);
   });
 });
+
+describe('Fase C: pruebas negativas adicionales', () => {
+  let carrito;
+
+  beforeEach(() => {
+    carrito = new Carrito();
+  });
+
+  it.each([NaN, Infinity, -Infinity, '25', null, undefined])(
+    'CP-20: rechaza precio no valido %s',
+    (precio) => {
+      expect(() => carrito.agregarProducto({
+        id: 'P01', nombre: 'Teclado', precio, cantidad: 1
+      })).toThrow('Precio invalido');
+      expect(carrito.productos).toHaveLength(0);
+    }
+  );
+
+  it.each([NaN, Infinity, '2', null, undefined])(
+    'CP-21: rechaza cantidad no valida %s',
+    (cantidad) => {
+      expect(() => carrito.agregarProducto({
+        id: 'P01', nombre: 'Teclado', precio: 25, cantidad
+      })).toThrow('Cantidad invalida');
+    }
+  );
+
+  it.each([NaN, Infinity, -Infinity, '25', null])(
+    'CP-22: rechaza descuento no valido %s',
+    (descuento) => {
+      expect(() => carrito.calcularTotal(descuento))
+        .toThrow('Descuento invalido');
+    }
+  );
+
+  it('CP-23: calcula un descuento decimal', () => {
+    carrito.agregarProducto({
+      id: 'P01', nombre: 'Teclado', precio: 80, cantidad: 1
+    });
+    expect(carrito.calcularTotal(12.5)).toBe(70);
+  });
+
+  it('CP-24: conserva los datos originales del producto', () => {
+    const producto = {
+      id: 'P01', nombre: 'Teclado', precio: 25, cantidad: 2
+    };
+
+    carrito.agregarProducto(producto);
+    producto.cantidad = 99;
+
+    expect(carrito.productos[0].cantidad).toBe(2);
+  });
+});
