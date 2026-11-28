@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito de compras | TDD</title>
+</head>
+<body>
+  <header>
+    <div class="marca">CARRITO / TDD</div>
+    <span>Proyecto universitario</span>
+  </header>
+
+  <main>
+    <section class="introduccion">
+      <p class="etiqueta">VERIFICACION Y VALIDACION DE SOFTWARE</p>
+      <h1>Carrito de compras</h1>
+      <p>Gestiona tus productos y calcula el total de tu compra.</p>
+    </section>
+
+    <div class="indicadores">
+      <div><strong>51/51</strong><span>Pruebas del modulo</span></div>
+      <div><strong>100%</strong><span>Cobertura del modulo</span></div>
+      <div><strong>4</strong><span>Ciclos TDD</span></div>
+    </div>
+
+    <div class="paneles">
+      <section class="panel">
+        <h2>Registrar producto</h2>
+
+        <form id="formulario">
+          <label>ID del producto
+            <input id="id" placeholder="P001" required>
+          </label>
+
+          <label>Nombre del producto
+            <input id="nombre" placeholder="Teclado" required>
+          </label>
+
+          <label>Precio ($)
+            <input id="precio" type="number" step="any" required>
+          </label>
+
+          <label>Cantidad
+            <input id="cantidad" type="number" step="any" value="1" required>
+          </label>
+
+          <button type="submit">+ Agregar producto</button>
+        </form>
+
+        <p id="mensaje" role="status"></p>
+      </section>
+
+      <section class="panel">
+        <h2>Resumen de compra</h2>
+
+        <div class="resumen">
+          <span>Subtotal</span>
+          <strong id="subtotal">$0.00</strong>
+        </div>
+
+        <label>Descuento (%)
+          <input id="descuento" type="number" step="any" value="0">
+        </label>
+
+        <button id="aplicar">Aplicar descuento</button>
+
+        <div class="total">
+          <span>Total a pagar</span>
+          <strong id="total">$0.00</strong>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel productos">
+      <h2>Productos registrados</h2>
+
+      <div class="tabla">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Producto</th>
+              <th>Precio</th>
+              <th>Cantidad</th>
+              <th>Importe</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="lista"></tbody>
+        </table>
+      </div>
+
+      <p id="vacio">No hay productos registrados.</p>
+    </section>
+  </main>
+
+  <footer>
+    Nelson Coque | Desarrollo dirigido por pruebas - Unidad 3
+  </footer>
+
+  <script type="module" src="/src/interfaz.js"></script>
+</body>
+</html>
